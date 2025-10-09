@@ -1,5 +1,5 @@
 import Titulo from './components/Titulo.tsx'
-import { Outlet } from 'react-router-dom'
+import { Link, Outlet } from 'react-router-dom'
 import { LuLockKeyhole } from "react-icons/lu"
 import { Toaster } from 'sonner'
 
