@@ -1,7 +1,6 @@
 import { useForm } from "react-hook-form"
 
 import { Link, useNavigate } from "react-router-dom";
-import { LuLockKeyhole } from "react-icons/lu"
 
 import { toast } from "sonner"
 import { useClienteStore } from "./context/ClienteContext"
@@ -105,11 +104,6 @@ export default function Login() {
                     </div>
                 </div>
             </div>
-            <div className="flex justify-end mt-10 mr-8">
-              <Link to="/admin" className="text-gray-600 hover:text-gray-900 transition-colors">
-                <LuLockKeyhole />
-              </Link>
-            </div> 
         </section>
     )
 }
