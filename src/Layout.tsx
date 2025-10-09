@@ -8,7 +8,7 @@ export default function Layout() {
     <>
       <Titulo />
       <Outlet />
-      <Link to="/admin" style={{ float: 'right', marginRight: 20 }}>
+      <Link to="/admin" className="float-right mr-5 mt-5">
         <LuLockKeyhole />
       </Link>      
       <Toaster richColors position="top-center" />
