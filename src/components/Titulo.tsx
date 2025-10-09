@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
 import { useClienteStore } from "../context/ClienteContext"
 import { useNavigate } from "react-router-dom"
+import { LuLockKeyhole } from "react-icons/lu"
 
 export default function Titulo() {
     const { cliente, deslogaCliente } = useClienteStore()
@@ -19,11 +20,14 @@ export default function Titulo() {
     return (
         <nav className="border-orange-500 bg-orange-400 dark:bg-orange-800 dark:border-orange-700">
             <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
-                <Link to="/admin" className="flex items-center space-x-3 rtl:space-x-reverse">
+                <Link to="/" className="flex items-center space-x-3 rtl:space-x-reverse">
                     <img src="./fusca.png" className="h-12" alt="Logo Herbie" />
                     <span className="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">
                         Revenda Herbie
                     </span>
+                </Link>
+                <Link to="/admin" className="flex items-center space-x-3 rtl:space-x-reverse">
+                    <LuLockKeyhole />
                 </Link>
                 <button data-collapse-toggle="navbar-solid-bg" type="button" className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600" aria-controls="navbar-solid-bg" aria-expanded="false">
                     <span className="sr-only">Open main menu</span>
