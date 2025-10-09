@@ -8,9 +8,11 @@ export default function Layout() {
     <>
       <Titulo />
       <Outlet />
-      <Link to="/admin" className="float-right mr-5 mt-5">
-        <LuLockKeyhole />
-      </Link>      
+      <div className="flex justify-end mt-10 mr-8">
+         <Link to="/admin" className="text-gray-600 hover:text-gray-900 transition-colors">
+            <LuLockKeyhole />
+         </Link>
+      </div>   
       <Toaster richColors position="top-center" />
     </>
   )
