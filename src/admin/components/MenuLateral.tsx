@@ -1,7 +1,7 @@
 import { useAdminStore } from "../context/AdminContext"
 import { IoExitOutline } from "react-icons/io5"
 import { BiSolidDashboard } from "react-icons/bi"
-import { FaCarSide, FaUsers } from "react-icons/fa6"
+import { FaCubes, FaUsers } from "react-icons/fa6"
 import { BsCashCoin } from "react-icons/bs"
 import { FaRegUser } from "react-icons/fa"
 
@@ -19,57 +19,72 @@ export function MenuLateral() {
   }
 
   return (
-    <aside id="default-sidebar" className="fixed mt-24 left-0 z-40 w-64 h-screen transition-transform -translate-x-full sm:translate-x-0" aria-label="Sidebar">
-      <div className="h-full px-3 py-4 overflow-y-auto bg-blue-300 dark:bg-gray-800">
+    <aside
+      id="default-sidebar"
+      className="fixed mt-24 left-0 z-40 w-64 h-screen transition-transform -translate-x-full sm:translate-x-0"
+      aria-label="Sidebar"
+    >
+      <div className="h-full px-3 py-4 overflow-y-auto bg-gray-200 dark:bg-gray-800">
         <ul className="space-y-2 font-medium">
+          {/* Dashboard */}
           <li>
             <Link to="/admin" className="flex items-center p-2">
               <span className="h-5 text-gray-600 text-2xl">
                 <BiSolidDashboard />
               </span>
-              <span className="ms-2 mt-1">Visão Geral</span>
+              <span className="ms-2 mt-1 text-gray-300">Visão Geral</span>
             </Link>
           </li>
+
+          {/* Cadastro de Miniaturas */}
           <li>
-            <Link to="/admin/carros" className="flex items-center p-2">
+            <Link to="/admin/miniaturas" className="flex items-center p-2">
               <span className="h-5 text-gray-600 text-2xl">
-                <FaCarSide />
+                <FaCubes />
               </span>
-              <span className="ms-2 mt-1">Cadastro de Veículos</span>
+              <span className="ms-2 mt-1 text-gray-300">Cadastro de Miniaturas</span>
             </Link>
           </li>
+
+          {/* Controle de Clientes */}
           <li>
             <Link to="/admin/clientes" className="flex items-center p-2">
               <span className="h-5 text-gray-600 text-2xl">
                 <FaUsers />
               </span>
-              <span className="ms-2 mt-1">Controle de Clientes</span>
+              <span className="ms-2 mt-1 text-gray-300">Controle de Clientes</span>
             </Link>
           </li>
+
+          {/* Controle de Propostas */}
           <li>
-            <Link to="/admin/propostas" className="flex items-center p-2 cursor-pointer">
+            <Link to="/admin/propostas" className="flex items-center p-2">
               <span className="h-5 text-gray-600 text-2xl">
                 <BsCashCoin />
               </span>
-              <span className="ms-2 mt-1">Controle de Propostas</span>
+              <span className="ms-2 mt-1 text-gray-300">Controle de Propostas</span>
             </Link>
           </li>
-          {admin.nivel == 3 &&
+
+          {/* Cadastro de Admins (nível 3) */}
+          {admin.nivel === 3 && (
             <li>
-              <Link to="/admin/cadAdmin" className="flex items-center p-2 cursor-pointer">
+              <Link to="/admin/cadAdmin" className="flex items-center p-2">
                 <span className="h-5 text-gray-600 text-2xl">
                   <FaRegUser />
                 </span>
-                <span className="ms-2 mt-1">Cadastro de Admins</span>
+                <span className="ms-2 mt-1 text-gray-300">Cadastro de Admins</span>
               </Link>
             </li>
-          }
+          )}
+
+          {/* Logout */}
           <li>
-            <span className="flex items-center p-2 cursor-pointer">
+            <span className="flex items-center p-2 cursor-pointer" onClick={adminSair}>
               <span className="h-5 text-gray-600 text-2xl">
                 <IoExitOutline />
               </span>
-              <span className="ms-2 mt-1" onClick={adminSair}>Sair do Sistema</span>
+              <span className="ms-2 mt-1 text-gray-300">Sair do Sistema</span>
             </span>
           </li>
         </ul>
