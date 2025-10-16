@@ -13,7 +13,7 @@ type InputPesquisaProps = {
 };
 
 export function InputPesquisa({ setMiniaturas }: InputPesquisaProps) {
-  const { register, handleSubmit, reset } = useForm<Inputs>();
+  const { register, handleSubmit } = useForm<Inputs>();
 
   async function enviaPesquisa(data: Inputs) {
     if (data.termo.length < 2) {
@@ -26,12 +26,12 @@ export function InputPesquisa({ setMiniaturas }: InputPesquisaProps) {
     setMiniaturas(dados);
   }
 
-  async function mostraDestaques() {
-    const response = await fetch(`${apiUrl}/miniaturas/destaques`);
-    const dados = await response.json();
-    reset({ termo: "" });
-    setMiniaturas(dados);
-  }
+  // async function mostraDestaques() {
+  //   const response = await fetch(`${apiUrl}/miniaturas/destaques`);
+  //   const dados = await response.json();
+  //   reset({ termo: "" });
+  //   setMiniaturas(dados);
+  // }
 
   return (
     <div className="flex mx-auto max-w-5xl mt-3">
